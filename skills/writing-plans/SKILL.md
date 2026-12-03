@@ -12,7 +12,7 @@ allowed-tools:
   - task
 metadata:
   author: Blaine Jester
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Writing Plans
@@ -24,6 +24,7 @@ Purpose: Guide an LLM agent to decompose an approved specification or requiremen
 - **Approved Spec Required**: You MUST have a validated specification or approved requirements document (e.g. created via `writing-specs` or provided by the user). If requirements are ambiguous or incomplete, do not write a plan—direct the user to `writing-specs` first.
 - **Reference Software Engineering Invariants**: Always adhere to the `engineering-software` skill for architectural boundaries (Clean/Hexagonal), deep module interface design, defensive contracts, and testing disciplines.
 - **Code Conciseness Invariant (Avoid Verbatim Code Dumps)**: Do NOT write complete production code implementations verbatim in the plan document. Describe the change precisely in prose, specifying exact `file:line` locations, function signatures, data shapes, and test assertions. Include short code blocks ONLY for genuinely novel, tricky, or non-obvious algorithms and assertions.
+- **Defer Code Comments to Implementation**: Never instruct task steps to write routine code comments or docstrings, and never draft comment wording in the plan. Task-level comment instructions act as local checklist requirements that override global and project comment rules (`CLAUDE.md`, `AGENTS.md`) and produce bloated code narration. Include a short summary of active comment rules once in `Global Constraints & Boundaries` if helpful, record non-local invariants as task context only, and leave commenting decisions to implementation time.
 - **Save Location**: Save plans to `.plans/YYYY-MM-DD-<feature-name>.md` (or a user-specified directory).
 - **Announce at Start**: "I'm using the writing-plans skill to create the implementation plan."
 
@@ -90,7 +91,7 @@ Draft and present the plan to the user **incrementally**:
 **Tech Stack & Key Libraries:** [Exact frameworks, libraries, versions]
 
 ## Global Constraints & Boundaries
-- **Always Do**: [e.g., Run test suite before checkpoints, maintain SLAP, validate inputs at public boundaries]
+- **Always Do**: [e.g., Run test suite before checkpoints, maintain SLAP, validate inputs at public boundaries, follow active project/user code-comment rules (brief summary of core rules only; do not repeat in task steps)]
 - **Ask First**: [e.g., Database schema drops, adding external dependencies]
 - **Never Do**: [e.g., Swallow errors with generic catch blocks, bypass aggregate boundaries, commit secrets]
 
@@ -177,6 +178,21 @@ Draft and present the plan to the user **incrementally**:
   - Tricky algorithmic state transitions or mathematical formulas.
   - Non-obvious test assertion structures.
 
+### Defer Code Comments to Implementation (No Per-Task Comment Directives)
+- **Why This Matters**: When a task step says *"Add a comment explaining X, so Y"* or prescribes docstring prose, implementing agents treat it as a mandatory checklist deliverable that overrides global and project comment rules (`CLAUDE.md`, `AGENTS.md`). Because the planner does not see the final code, these directives routinely produce multi-sentence or multi-clause comments that devolve into narrating code behavior or plan decisions.
+- **Global Summary Only**: You may include a short summary of the active project or user comment rules once under `Global Constraints & Boundaries` (`Always Do`). Point to the authoritative rules without contradicting them, and never repeat or expand comment instructions inside task steps.
+- **Forbidden in Task Steps**:
+  - Imperatives requesting routine comments or docstrings (e.g., *"Add a comment on `X` saying..."*, *"Add a comment explaining why..."*, *"Give the module a docstring that says..."*, *"Update its comment to match the spec"*).
+  - Drafted comment wording, docstring prose, or explanatory inline comments inside plan snippets. If the source spec contains illustrative comments, do not copy or mandate them in task steps.
+- **Record Non-Local Context Without Ordering a Comment**: When an invariant, constraint, or external coupling matters for correctness (e.g., why a package is excluded, why an ordering invariant holds), state that fact as architectural context in `Interfaces & Data Shapes` or step requirements so the implementer understands the design. Do not tell the implementer to turn that context into a code comment; active comment rules govern whether a comment is warranted at coding time.
+- **Narrow Exception (Compliance & Provenance Headers)**: Only specify a comment or header when it is itself an explicit compliance or provenance deliverable—for example, a license/copyright notice, an upstream provenance header naming a copied file's source path and commit SHA, or an explicit user-mandated public API doc contract. Even for this exception, state only the required metadata facts (e.g., *"include the upstream source path and commit SHA in the file header"*), never prose wording.
+
+| Planner Rationalization | Mandatory Countermeasure |
+|:---|:---|
+| *"This constraint is subtle, so I should tell the implementer to add a comment explaining it."* | Record the constraint as task context so the implementer preserves the invariant. Do not order a comment; let active comment rules govern commenting at implementation time. |
+| *"The spec included a code snippet with comments, so I should carry them into the task step."* | Treat comments in spec snippets as non-normative unless they are explicit compliance or provenance deliverables. Never copy or require spec comment wording in task steps. |
+| *"I am only stating the fact the comment must capture, not the exact wording."* | Even fact-level `"Add a comment saying X"` steps act as local checklist mandates that override global comment hygiene and cause multi-clause narration. Omit the comment directive altogether. |
+
 ### No Placeholders
 Never use placeholder phrases:
 - *Forbidden*: "TODO", "TBD", "fill in later", "handle error appropriately", "write tests for the above".
@@ -195,6 +211,7 @@ Before finalizing the plan, check:
 3. **No Verbatim Dumps**: Is the plan crisp and concise without printing hundreds of lines of obvious boilerplate code?
 4. **Exact Commands & Paths**: Are all verification commands copy-pasteable with exact flags and target test paths?
 5. **No Placeholders**: Are all error handlers, types, and assertions concretely defined?
+6. **No Per-Task Comment Directives**: Scan all task steps and code snippets for `"add a comment"`, `"comment explaining"`, `"docstring that says"`, or copied comment wording. Strip routine comment instructions (keeping non-local constraints as context only) and confirm any remaining header requirement is an explicit compliance or provenance deliverable stated as metadata facts only.
 
 ---
 

@@ -2,6 +2,23 @@
 
 Tracks upstream sources, imported commit revisions, and curated repository modifications.
 
+## [2026-12-03] - Defer Code Comments to Implementation (No Per-Task Comment Directives)
+
+### 1. Base State (A)
+- Allowed plans to include task-level instructions to write code comments and docstrings, which acted as local checklist mandates overriding global and project comment hygiene rules and producing bloated code narration.
+
+### 2. Curated Changes Applied (A -> B)
+- **`SKILL.md` (`1.1` -> `1.2`)**:
+  - Added **Defer Code Comments to Implementation** under `## Prerequisites & Core Philosophy`.
+  - Updated `## Global Constraints & Boundaries` in `## 4. Plan Document Template & Structure` to show summarizing active comment rules once in `Always Do` without repeating them in task steps.
+  - Added `### Defer Code Comments to Implementation (No Per-Task Comment Directives)` under `## 5. Guidelines for Task Writing`, prohibiting routine comment directives and drafted wording in task steps, instructing planners to record non-local invariants as context only, carving out a metadata-only exception for explicit compliance and provenance headers, and adding a planner anti-rationalization table.
+  - Added item `6. No Per-Task Comment Directives` to `## 6. Self-Review Checklist`.
+
+### 3. Resulting State (B)
+- Plans capture non-local invariants as task context and optionally summarize active comment rules once in `Global Constraints & Boundaries`, while deferring routine commenting decisions to implementation time.
+
+---
+
 ## [2026-10-24] - Disjoint Parallel File Ownership, Cold-Start Task Briefs & Execution Handoff
 
 - **Upstream Repository**: `https://github.com/sickn33/agentic-awesome-skills`

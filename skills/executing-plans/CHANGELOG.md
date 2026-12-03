@@ -2,6 +2,23 @@
 
 Tracks upstream sources, imported commit revisions, and curated repository modifications.
 
+## [2026-12-03] - Comment Rule Precedence & Subagent Brief Propagation
+
+### 1. Base State (A)
+- Subagent dispatch briefs did not explicitly carry active project/user comment rules, and task compliance and review gates did not clarify that global/project comment rules override routine comment instructions in plan prose.
+
+### 2. Curated Changes Applied (A -> B)
+- **`SKILL.md` (`1.1` -> `1.2`)**:
+  - Updated **Path 1: Subagent-Driven Execution** (`Per-Task Dispatch` and `Task Review Gate` Stages 1 and 2) to propagate active project and user coding/comment rules into implementer and reviewer subagent briefs and evaluate comments against those rules rather than plan prose (except explicit compliance or provenance headers).
+  - Updated **Path 2: Primary-Agent Inline Execution** (`Checkpoints & Self-Review`) to audit added or modified comments against active project and user comment rules rather than plan prose.
+  - Added **Comment Rule Precedence** under `Rule 1: Scope Discipline & Cleanliness`.
+  - Added a comment-check item to `## 4. Verification & Review Gate`.
+
+### 3. Resulting State (B)
+- Implementers and reviewers (both inline and subagent) apply active project and user comment rules consistently and judge comments against those rules rather than plan prose.
+
+---
+
 ## [2026-10-24] - Two-Stage Review Ordering, Red-Phase Halt & Pre-Flight Audits
 
 - **Upstream Repository**: `https://github.com/sickn33/agentic-awesome-skills.git`

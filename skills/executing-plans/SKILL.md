@@ -15,7 +15,7 @@ allowed-tools:
   - invoke_subagent
 metadata:
   author: Blaine Jester
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Executing Plans
@@ -102,13 +102,14 @@ When subagent capabilities (`invoke_subagent`) are available:
 1. **Per-Task Dispatch**:
    - Provide the subagent with the exact task requirements, target files, interface contracts, and global constraints.
    - Do NOT paste entire session histories; pass isolated task briefs.
+   - Include active project and user coding and comment rules (e.g., from `CLAUDE.md`, `AGENTS.md`, or repository guidelines) in every implementer and reviewer subagent brief so fresh-context subagents enforce the authoritative rules instead of inventing comment conventions.
 2. **Implementer Execution**:
    - Subagent applies Contextual TDD, modifies files, and runs verification commands.
    - Subagent reports status (`DONE`, `DONE_WITH_CONCERNS`, or `BLOCKED`) with test output evidence.
 3. **Task Review Gate (Early Code Review & Two-Stage Review Ordering)**:
    - **Distrust the Subagent's Self-Report**: Never accept a subagent's claim of completion at face value. Inspect the actual `git diff` and changed file list directly.
-   - **Stage 1 — Spec Compliance & Deterministic Gates**: Verify every task requirement is met, zero out-of-scope files or unrequested features were added, and fast deterministic gates (tests, typecheck, linter) pass *before* evaluating architecture or style.
-   - **Stage 2 — Four-Scale Code Review**: Perform a thorough code review against the 4 scales in the `reviewing-code` skill (optionally dispatching a dedicated review subagent using the Subagent Review Prompt template). Check for: invariant breaches, missing timeouts/circuit breakers, shallow wrappers, error swallowing, or over-mocked tests.
+   - **Stage 1 — Spec Compliance & Deterministic Gates**: Verify every task requirement is met, zero out-of-scope files or unrequested features were added, and fast deterministic gates (tests, typecheck, linter) pass *before* evaluating architecture or style. Do not treat routine code-comment suggestions in plan prose as compliance requirements.
+   - **Stage 2 — Four-Scale Code Review**: Perform a thorough code review against the 4 scales in the `reviewing-code` skill (optionally dispatching a dedicated review subagent using the Subagent Review Prompt template). Check for: invariant breaches, missing timeouts/circuit breakers, shallow wrappers, error swallowing, or over-mocked tests. Evaluate every code comment and docstring in the diff against active project and user comment rules (and the comment hygiene checks in the `reviewing-code` skill), never against plan prose; only explicit compliance or provenance headers (such as license notices or upstream commit SHAs) are checked as plan deliverables.
    - If findings or regressions exist, re-dispatch fix cycles to the implementer before proceeding to dependent tasks.
 
 ### Path 2: Primary-Agent Inline Execution (Direct Session)
@@ -120,7 +121,7 @@ When executing inline in the current session:
    - Step 3: Write minimal implementation adhering to Clean Architecture & Deep Module principles.
    - Step 4: Run test command to confirm pass.
    - Step 5: Run project build/lint checks.
-3. **Checkpoints & Self-Review**: Mark review checkpoints after each logical task. Run a quick 4-scale self-review check against the `reviewing-code` skill to ensure no complexity or resilience debt was introduced before beginning the next task.
+3. **Checkpoints & Self-Review**: Mark review checkpoints after each logical task. Run a quick 4-scale self-review check against the `reviewing-code` skill to ensure no complexity or resilience debt was introduced before beginning the next task. Audit every added or modified code comment against active project and user comment rules rather than plan prose.
 
 ---
 
@@ -135,6 +136,7 @@ Adhere to these core execution invariants during code generation:
    - Touch ONLY files designated by the current task.
    - Do not perform drive-by refactoring in unrelated files. Note potential improvements as separate future tasks.
    - Maintain active intolerance for architectural rot—eliminate dead code, remove empty catches, and avoid `null` returns across boundaries.
+   - **Comment Rule Precedence**: Follow active project and user comment rules (`CLAUDE.md`, `AGENTS.md`, repository guidelines) when deciding whether and how to comment code. Treat any routine comment directives in plan prose as non-binding context about the underlying invariant, never as wording to copy or a mandatory checklist item (except for explicit compliance or provenance headers such as license notices or upstream commit SHAs).
 3. **Rule 2: Defensive & Resilient Boundaries**:
    - Validate and sanitize untrusted inputs at public barricades.
    - Enforce explicit timeouts, circuit breakers, and bounded retries for all remote I/O calls.
@@ -170,6 +172,7 @@ After each task (and at the completion of all tasks), execute the verification s
 - [ ] Type checking / linter passes without errors
 - [ ] Build succeeds cleanly
 - [ ] 4-Scale Code Review check passed (no 🚨 Blockers or ⚠️ Architecture debt per the reviewing-code skill)
+- [ ] Code comments and docstrings checked against active project/user comment rules (not plan prose)
 ```
 
 ---
