@@ -12,7 +12,7 @@ allowed-tools:
   - task
 metadata:
   author: Blaine Jester
-  version: "1.2"
+  version: "1.3"
 ---
 
 # Writing Specifications
@@ -27,6 +27,7 @@ Purpose: Turn ideas and requirements into robust, fully formed technical specifi
 - **Plain Technical Prose (`writing-technical-docs`)**: Load and apply the `writing-technical-docs` skill (Plain mode) when drafting specifications: write clear active sentences with concrete mechanisms, zero em-dashes, zero negative parallelisms, and zero AI filler.
 - **Living Document, Authoritative State**: The specification is version-controlled and maintained alongside code. It defines the current, authoritative target state, not a historical audit log or changelog.
 - **Memorialize Reasoning, Not Revisions**: When iterating through feedback loops, changes must **fully replace** existing instructions instead of appending revision markers, strikethroughs, or historical notes. Retaining superseded instructions creates detractors and conflicting context that degrade downstream LLM and engineer performance. Record the *reasoning* behind trade-offs and decisions (e.g., in Context or Alternate Solutions Considered), but keep all active operational requirements, schemas, and boundaries strictly singular and clean. Git preserves the edit history.
+- **Keep Code Comments Out of Specs**: Capture invariants, constraints, and non-local rationale in specification prose, not as directives to write code comments or docstrings. Keep illustrative code snippets free of explanatory comments. Downstream planning and coding agents copy spec comments and comment directives verbatim, which overrides global and project comment rules. Specify a comment or header only when it is an explicit compliance or provenance deliverable (such as a license notice or an upstream source path and commit SHA). Even then, state only the required metadata facts, never prose wording.
 
 ---
 
@@ -129,6 +130,7 @@ Before presenting the completed spec for final sign-off, evaluate the draft crit
 6. **Scope & Ambiguity Check**: Resolve any ambiguous statement into a concrete, deterministic rule. Fix issues inline.
 7. **Detractor & Superseded Content Scan**: Confirm revisions have cleanly overwritten older instructions. Verify there are no lingering strikethroughs, inline revision markers ("Updated in v2: ..."), or contradictory guidance between newly modified sections and untouched sections.
 8. **Plain Technical Prose & De-Slop Scan**: Verify the specification conforms to `writing-technical-docs` (Plain mode: active voice, concrete verbs, zero em-dashes, zero negative parallelisms, and durable policy over volatile code pins).
+9. **No Seeded Code Comments**: Scan specification prose and illustrative code snippets for comment directives (such as `"add a comment"`, `"comment explaining"`, or `"docstring that says"`) and inline explanatory comments. Move any non-local rationale into spec prose and strip routine comments from code blocks. Retain only explicit compliance or provenance metadata requirements, stated as facts without drafted wording.
 
 ### 5. User Review Gate & Feedback Iteration
 Present the specification to the user:

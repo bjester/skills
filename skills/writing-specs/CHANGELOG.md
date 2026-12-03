@@ -2,6 +2,13 @@
 
 Tracks upstream sources, imported commit revisions, and curated repository modifications.
 
+## [2026-12-03] - Keep Routine Code Comments Out of Specifications
+
+### 1. Curated Changes Applied
+- **`SKILL.md` (`1.2` -> `1.3`)**: Added **Keep Code Comments Out of Specs** under `## Prerequisites & Core Philosophy` (with a metadata-only exception for explicit compliance and provenance headers) and added item `9. No Seeded Code Comments` to `### 4. Spec Self-Review Loop`.
+
+---
+
 ## [2026-11-11] - Plain Technical Prose & De-Slop Gate (`writing-technical-docs`)
 
 ### 1. Curated Changes Applied

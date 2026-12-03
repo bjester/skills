@@ -1,6 +1,7 @@
 SHELL := /bin/bash
 
 INSTALL_DIRS ?= \
+	$(HOME)/.agents/ \
 	$(HOME)/.claude/ \
 	$(HOME)/.codex/ \
 	$(HOME)/.gemini/antigravity-cli/ \

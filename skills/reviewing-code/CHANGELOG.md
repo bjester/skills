@@ -2,6 +2,19 @@
 
 Tracks upstream sources, imported commit revisions, and curated repository modifications.
 
+## [2026-12-03] - Subagent Review Template Active Comment Rules Slot
+
+### 1. Base State (A)
+- The Subagent / Self-Review Prompt Template (`Review Context`) passed target files, task requirements, and skill references, without a dedicated slot for active project/user comment rules required by `executing-plans`.
+
+### 2. Curated Changes Applied (A -> B)
+- **`SKILL.md` (`1.3` -> `1.4`)**: Added `- Active Comment Rules:` to `### Review Context:` in `## Subagent / Self-Review Prompt Template` so fresh-context subagent reviewers receive active project/user comment rules and evaluate comments against them rather than task requirements.
+
+### 3. Resulting State (B)
+- Aligns the `reviewing-code` subagent prompt template with `executing-plans` Stage 2 comment-rule propagation without hardcoding repository-specific comment rules.
+
+---
+
 ## [2026-11-11] - Counterfactual Test Mutation, Remediation Verification & Comment/Doc Calibration
 
 ### 1. Base State (A)

@@ -92,7 +92,7 @@ The repository uses GNU `make` to manage packaging, dependency injection, and in
 | :--- | :--- |
 | `make build` | Cleans `output/`, copies skills to `output/skills/` via `rsync` minus `PACKAGE_EXCLUDES` (`CHANGELOG.md`, `README.md`, `LICENSE*`, `*.test.*` are left out of packages), and packages declared shared references into each skill's `references/` directory. |
 | `make copy-references` | Resolves and copies shared references declared in `Makefile` into the packaged skill folders. |
-| `make install` | Builds the distribution packages, synchronizes each skill via `rsync --delete` to every directory in `$(INSTALL_DIRS)` (`~/.claude/`, `~/.codex/`, `~/.gemini/antigravity-cli/`, and `~/.vibe/` by default), and prunes retired repository-owned skills while preserving third-party/ad-hoc skills. |
+| `make install` | Builds the distribution packages, synchronizes each skill via `rsync --delete` to every directory in `$(INSTALL_DIRS)` (`~/.agents/`, `~/.claude/`, `~/.codex/`, `~/.gemini/antigravity-cli/`, and `~/.vibe/` by default), and prunes retired repository-owned skills while preserving third-party/ad-hoc skills. |
 | `make validate` | Builds the packages, checks that the installed `shinyskills` binary matches the pinned `SHINYSKILLS_VERSION`, and validates every packaged skill. Must exit 0. |
 | `make install-shinyskills` | Installs the pinned `shinyskills` version with `cargo install --git … --tag`. |
 | `make clean` | Removes generated files in `output/`. |

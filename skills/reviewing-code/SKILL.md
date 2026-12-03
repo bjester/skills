@@ -14,7 +14,7 @@ allowed-tools:
   - task
 metadata:
   author: Blaine Jester
-  version: "1.3"
+  version: "1.4"
 ---
 
 # Reviewing Code (Local Review)
@@ -315,6 +315,7 @@ You are a Software Engineering Code Reviewer. Your task is to perform a rigorous
 - Target files: [List of modified/created files]
 - Task Requirements / Acceptance Criteria: [Summary of expected behavior]
 - Review Standards: Follow the reviewing-code and engineering-software skills.
+- Active Comment Rules: [Project and user comment rules from CLAUDE.md, AGENTS.md, or repository guidelines. Judge comments against these, not against task requirements.]
 
 ### Instructions:
 1. Examine the modified files and their git diff.
