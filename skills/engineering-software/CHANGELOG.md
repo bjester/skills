@@ -2,6 +2,13 @@
 
 Tracks upstream sources, imported commit revisions, and curated repository modifications.
 
+## [2026-12-03] - Multi-Boundary Canonical Value Ownership Under Barricades
+
+### 1. Curated Changes Applied
+- **Section 5 (`Barricades vs. Internal Invariants`)** (`1.2` -> `1.3`): Added guidance requiring one canonical parser or Value Object when the same domain value enters through multiple boundaries instead of duplicating normalization or validation rules per entry point.
+
+---
+
 ## [2026-11-11] - Batch-to-Stream Preconditions & Durable Documentation Intent
 
 ### 1. Base State (A)

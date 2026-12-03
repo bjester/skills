@@ -2,6 +2,13 @@
 
 Tracks upstream sources, imported commit revisions, and curated repository modifications.
 
+## [2026-12-03] - Broaden Repository Matching and Spec/Plan CSO Triggers
+
+### 1. Curated Changes Applied
+- **`SKILL.md` (`1.2` -> `1.3`)**: Updated the YAML `description` to match any `github.com/learningequality/*` repository (framing the named repositories as non-exhaustive examples) and added `"writing specs or plans"` to activation triggers.
+
+---
+
 ## [2026-11-11] - On-Demand Sync/Multi-DB and Frontend/Packaging Architectural References
 
 - **Provenance**: Curated from forensic audit of Learning Equality PR reviews across `morango`, `kolibri-data-portal`, `kolibri`, and `nutritionfacts`.

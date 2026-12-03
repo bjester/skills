@@ -12,7 +12,7 @@ allowed-tools:
   - find_by_name
 metadata:
   author: Blaine Jester
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Authoring Skills: Architecture, Disciplines, and Security Auditing
@@ -138,6 +138,10 @@ Match the degree of freedom in the instructions to the fragility and risk of the
    - Keep skill-specific documentation and helper scripts directly beside `SKILL.md` within `skills/<skill-name>/references/` or `skills/<skill-name>/scripts/`.
    - Never create broken relative links to external files. When referencing example paths in instructions, wrap them in code blocks (`path/to/example.ts`).
 
+5. **Actions Live in Steps**:
+   - Place every required action (loading a skill, running a check or command, pausing for user confirmation) inside a numbered execution step or explicit gate.
+   - Use philosophy and prerequisite sections to explain why, because agents treat actions stated only there as non-binding background prose.
+
 ---
 
 ### Phase 4: Non-Intrusive Static Security Audit
@@ -179,6 +183,10 @@ Before publishing or committing a skill, verify compliance against the repositor
    - Verify that all relative links point to existing files within the skill package.
    - Confirm shared repository references are declared in the build system.
 
-3. **Build & Validation Gate**:
+3. **Action Placement Check**:
+   - Scan philosophy, introduction, and prerequisite sections for action verbs, imperatives, and obligation markers (`"load"`, `"invoke"`, `"run"`, `"consult"`, `"adhere to"`, `"check"`, `"always"`, `"must"`).
+   - Verify that each required action also appears in a numbered execution step or explicit gate.
+
+4. **Build & Validation Gate**:
    - Verify the package using the repository build validator (`make validate` or `shinyskills validate-staged`).
    - Confirm zero errors, zero schema warnings, and zero broken links.

@@ -2,6 +2,17 @@
 
 Tracks upstream sources, imported commit revisions, and curated repository modifications.
 
+## [2026-12-03] - Step 0 Skill Loading, Pre-Draft Gate, Source Verification & Subagent Review
+
+### 1. Curated Changes Applied
+- **`SKILL.md` (`1.3` -> `1.4`)**:
+  - Added `### 0. Load Companion Skills` with token-lean, harness-agnostic skill loading (`engineering-software`, `writing-technical-docs`, and matching repository convention skills) and updated `Prerequisites & Core Philosophy` references to point to Step 0.
+  - Added `#### Pre-Draft Gate` and a 4-row Anti-Rationalization table after Step 2 so agents stop for discovery and approach selection unless the user explicitly opts out of dialogue, and updated the workflow diagram.
+  - Added a `.gitignore` check to Step 3 before writing the spec file (allowing an untracked local path when the user selects one).
+  - Consolidated Step 4 (`Spec Self-Review Loop`) to 10 items adding `Companion Skill Gate`, source verification without inline version-pin clutter, multi-boundary canonical value ownership, and issue Acceptance Criteria traceability, plus `#### Review by a Subagent`.
+
+---
+
 ## [2026-12-03] - Keep Routine Code Comments Out of Specifications
 
 ### 1. Curated Changes Applied

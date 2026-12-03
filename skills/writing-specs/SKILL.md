@@ -12,7 +12,7 @@ allowed-tools:
   - task
 metadata:
   author: Blaine Jester
-  version: "1.3"
+  version: "1.4"
 ---
 
 # Writing Specifications
@@ -23,9 +23,9 @@ Purpose: Turn ideas and requirements into robust, fully formed technical specifi
 
 - **Never code without an approved spec**: Code written without a specification is guessing. Writing a spec forces you to examine the problem, manage cognitive load, isolate failure modes, and surface implicit assumptions before writing code.
 - **Manage cognitive load & complexity**: Complexity is the enemy (manifested through change amplification, cognitive load, and unknown unknowns). A good spec isolates bounded contexts, establishes deep modules, and adheres to strict inward dependency rules.
-- **Reference Software Engineering Invariants**: Always adhere to the `engineering-software` skill for architectural patterns, boundary definitions (Clean/Hexagonal, DDD), defensive design, resilience strategies, and testing invariants.
-- **Plain Technical Prose (`writing-technical-docs`)**: Load and apply the `writing-technical-docs` skill (Plain mode) when drafting specifications: write clear active sentences with concrete mechanisms, zero em-dashes, zero negative parallelisms, and zero AI filler.
-- **Living Document, Authoritative State**: The specification is version-controlled and maintained alongside code. It defines the current, authoritative target state, not a historical audit log or changelog.
+- **Reference Software Engineering Invariants**: Load (Step 0) and apply the `engineering-software` skill for architectural patterns, boundary definitions (Clean/Hexagonal, DDD), defensive design, resilience strategies, and testing invariants.
+- **Plain Technical Prose (`writing-technical-docs`)**: Load (Step 0) and apply the `writing-technical-docs` skill (Plain mode) when drafting specifications: write clear active sentences with concrete mechanisms, zero em-dashes, zero negative parallelisms, and zero AI filler.
+- **Living Document, Authoritative State**: The specification is version-controlled and maintained alongside code (unless the user selects an untracked local path for a gitignored directory in Step 3). It defines the current, authoritative target state, not a historical audit log or changelog.
 - **Memorialize Reasoning, Not Revisions**: When iterating through feedback loops, changes must **fully replace** existing instructions instead of appending revision markers, strikethroughs, or historical notes. Retaining superseded instructions creates detractors and conflicting context that degrade downstream LLM and engineer performance. Record the *reasoning* behind trade-offs and decisions (e.g., in Context or Alternate Solutions Considered), but keep all active operational requirements, schemas, and boundaries strictly singular and clean. Git preserves the edit history.
 - **Keep Code Comments Out of Specs**: Capture invariants, constraints, and non-local rationale in specification prose, not as directives to write code comments or docstrings. Keep illustrative code snippets free of explanatory comments. Downstream planning and coding agents copy spec comments and comment directives verbatim, which overrides global and project comment rules. Specify a comment or header only when it is an explicit compliance or provenance deliverable (such as a license notice or an upstream source path and commit SHA). Even then, state only the required metadata facts, never prose wording.
 
@@ -43,11 +43,18 @@ Every project or significant change goes through this process:
 ## The Gated Spec-Driven Workflow
 
 ```
-UNDERSTAND & DISCOVER ──► PROPOSE APPROACHES ──► DRAFT SPEC ──► SELF-REVIEW ──► USER APPROVAL ──► HANDOFF TO WRITING-PLANS
-        │                         │                   │               │                │
-        ▼                         ▼                   ▼               ▼                ▼
-   1 Question/Msg            2-3 Options       Section-by-Section   4-Step Check    Hard Gate:        Next Skill:
-   Surface Assumptions       w/ Tradeoffs      or Unified Doc       Inline Fixes    Wait for User     writing-plans
+LOAD SKILLS (Step 0) ──► UNDERSTAND & DISCOVER ──► PROPOSE APPROACHES ──► PRE-DRAFT GATE
+        │                         │                         │                    │
+        ▼                         ▼                         ▼                    ▼
+  Required & Repo           1 Question/Msg            2-3 Options         Answers Resolved &
+  Skills Loaded             Surface Assumptions       w/ Tradeoffs        Approach Selected
+                                                                                 │
+                                                                                 ▼
+  HANDOFF TO WRITING-PLANS ◄── USER APPROVAL ◄── SELF-REVIEW ◄────────────── DRAFT SPEC
+                                     │                │                          │
+                                     ▼                ▼                          ▼
+                               Hard Gate:       10-Check Loop /            Section-by-Section
+                               Wait for User    Subagent Review            or Unified Doc
 ```
 
 <HARD-GATE>
@@ -80,6 +87,14 @@ If splitting is required:
 
 ## Step-by-Step Process
 
+### 0. Load Companion Skills
+Load each skill before reading code or drafting. Do not apply a skill from memory.
+1. `engineering-software`
+2. `writing-technical-docs` (Plain mode)
+3. Any installed convention skill matching this repository (check `.git/config` and repository guidelines). For example, when the remote matches `learningequality`, load `learning-equality`.
+
+If a required skill (1 or 2) is unavailable, tell the user which one and pause for confirmation before proceeding.
+
 ### 1. Explore Context & Understand the Idea
 - **Inspect current repository state**: Check relevant files, existing architecture, schemas, tests, and documentation before asking questions.
 - **Run the Decomposition Gate**: Assess whether this initiative requires multiple specs before deep-diving into individual feature questions. If decomposed, focus all subsequent questions on Sub-project 1 only.
@@ -111,26 +126,55 @@ If splitting is required:
 - **Steelman Rejected Options**: State (a) what the rejected approach would have bought, (b) why that benefit is outweighed by its cost/complexity under current constraints, and (c) the Exit Trigger (what measurable future threshold—such as write contention, payload size, or team boundary—would justify revisiting that option).
 - Lead with your recommended option and clearly articulate why.
 
+#### Pre-Draft Gate
+
+> [!IMPORTANT]
+> Do not create or draft the spec file until two gates pass. First, resolve blocking questions and assumptions with the user (Step 1). Second, wait for the user to select one approach from the 2 to 3 options (Step 2). A request to write and review a spec describes the full workflow and does not waive Steps 1 and 2.
+
+Defer Steps 1 and 2 only when the user explicitly opts out of dialogue (for example, `"skip questions and draft autonomously"`). When Steps 1 and 2 are deferred:
+1. Put each unanswered question with its codebase-grounded hypothesis in Section 8 (`Open Questions & Deliberation`).
+2. Draft the recommended approach in Section 3 (`Proposed Architecture & Solution Design`).
+3. Open `Alternate Solutions Considered` (Section 4) with why that recommended option leads. List the remaining 1 to 2 steelmanned rejected approaches with trade-offs and Exit Triggers.
+4. Name each deferred step when presenting the spec.
+
+| Agent Rationalization | Mandatory Countermeasure |
+| :--- | :--- |
+| *"The user asked me to write a spec and have it reviewed, so I can skip the dialogue."* | Multi-step workflow requests do not waive discovery or approach selection. Unless the user explicitly opts out of dialogue, stop at the Pre-Draft Gate. |
+| *"I already know these engineering and prose principles, so I can apply them from memory."* | Load every required Step 0 skill before reading code or drafting. Memory misses checklist gates and domain rules. |
+| *"I am already using `writing-specs`, so repository convention skills do not apply."* | Check `.git/config` and repository guidelines in Step 0. Load any matching repository convention skill alongside the spec workflow. |
+| *"I recognize this library component, so I do not need to read its source."* | Verify non-trivial props, defaults, events, and accessibility behavior against source files or installed package docs. Mark unverifiable claims as `[unverified]`. |
+
 ### 3. Draft the Specification Document
 Save specifications to `.specs/YYYY-MM-DD-<topic>-spec.md` (or the project's designated spec directory / user preference).
+
+Before writing the spec file, check whether the chosen spec path matches `.gitignore`. If the path is gitignored, tell the user. Ask whether the spec stays local and untracked or moves to a tracked path.
 
 Follow the **Structured Technical Spec Template** detailed below.
 
 ### 4. Spec Self-Review Loop
 Before presenting the completed spec for final sign-off, evaluate the draft critically:
-1. **Placeholder Scan**: Search for and eliminate any "TODO", "TBD", "fill in later", or hand-waving phrases (e.g., "handle error appropriately" -> specify the exact error type and fallback behavior).
-2. **Internal Consistency**: Verify data contracts match between layers (e.g., API payloads match database schema changes and frontend models).
-3. **Architectural & Safety Verification**:
+1. **Companion Skill Gate**: Confirm every required Step 0 skill (and any matching repository convention skill) is loaded into the current session context. If any skill was skipped, load it now and repeat this review against it.
+2. **Placeholder Scan**: Search for and eliminate any "TODO", "TBD", "fill in later", or hand-waving phrases (e.g., "handle error appropriately" -> specify the exact error type and fallback behavior).
+3. **Internal Consistency & Source Verification**: Verify data contracts match between layers (e.g., API payloads match database schema changes and frontend models). Verify non-trivial claims about existing code or third-party APIs (props, defaults, events, constraints, accessibility) against source files or installed package docs. Do not scatter inline file paths or version numbers across spec prose. Mark anything that cannot be verified from source as `[unverified]` and surface it in `Open Questions & Deliberation`.
+4. **Architectural & Safety Verification**:
    - Are boundary dependencies pointing inward (Hexagonal/Clean Architecture)?
    - Are remote calls guarded by explicit timeouts, circuit breakers, and bounded retries?
    - Is error handling explicit without silent failures or empty catches?
    - Are test levels (Unit, Integration, Contract) clearly allocated?
-4. **Boundary Clarity**: Ensure the three-tier operational boundary (Always / Ask First / Never) is populated.
-5. **Coined-Label & Glossary Audit**: Audit all coined identifiers (phase/spec labels, named components, synthetic artifacts, and capitalized/backticked non-code terms). Ensure every label is registered in the Glossary with a clear referent and status. Flag any term mentioned without definition or defined only via passing inline context.
-6. **Scope & Ambiguity Check**: Resolve any ambiguous statement into a concrete, deterministic rule. Fix issues inline.
-7. **Detractor & Superseded Content Scan**: Confirm revisions have cleanly overwritten older instructions. Verify there are no lingering strikethroughs, inline revision markers ("Updated in v2: ..."), or contradictory guidance between newly modified sections and untouched sections.
-8. **Plain Technical Prose & De-Slop Scan**: Verify the specification conforms to `writing-technical-docs` (Plain mode: active voice, concrete verbs, zero em-dashes, zero negative parallelisms, and durable policy over volatile code pins).
-9. **No Seeded Code Comments**: Scan specification prose and illustrative code snippets for comment directives (such as `"add a comment"`, `"comment explaining"`, or `"docstring that says"`) and inline explanatory comments. Move any non-local rationale into spec prose and strip routine comments from code blocks. Retain only explicit compliance or provenance metadata requirements, stated as facts without drafted wording.
+   - Does every domain value entering through multiple boundaries (form, webhook, import, API) route through one named canonical parser or Value Object?
+5. **Boundary Clarity**: Ensure the three-tier operational boundary (Always / Ask First / Never) is populated.
+6. **Coined-Label & Glossary Audit**: Audit all coined identifiers (phase/spec labels, named components, synthetic artifacts, and capitalized/backticked non-code terms). Ensure every label is registered in the Glossary with a clear referent and status. Flag any term mentioned without definition or defined only via passing inline context.
+7. **Scope, Traceability & Ambiguity Check**: Resolve any ambiguous statement into a concrete, deterministic rule. Fix issues inline. When drafting from an issue that separates background prose from explicit Acceptance Criteria, treat Acceptance Criteria as authoritative. Do not silently promote background prose into new requirements, tests, or Acceptance Criteria without asking the user. Check `Open Questions & Deliberation` against the source issue, Acceptance Criteria, and user replies. Convert answered items into stated decisions.
+8. **Detractor & Superseded Content Scan**: Confirm revisions have cleanly overwritten older instructions. Verify there are no lingering strikethroughs, inline revision markers ("Updated in v2: ..."), or contradictory guidance between newly modified sections and untouched sections.
+9. **Plain Technical Prose & De-Slop Scan**: Verify the specification conforms to `writing-technical-docs` (Plain mode: active voice, concrete verbs, zero em-dashes, zero negative parallelisms, and durable policy over volatile code pins).
+10. **No Seeded Code Comments**: Scan specification prose and illustrative code snippets for comment directives (such as `"add a comment"`, `"comment explaining"`, or `"docstring that says"`) and inline explanatory comments. Move any non-local rationale into spec prose and strip routine comments from code blocks. Retain only explicit compliance or provenance metadata requirements, stated as facts without drafted wording.
+
+#### Review by a Subagent
+When the user asks for a fresh subagent review, the review brief must:
+1. Tell the subagent to load `writing-specs`, `engineering-software`, `writing-technical-docs` (Plain mode), and any matching repository convention skill (such as `learning-equality`) before reading the spec. Prohibit applying skills from memory.
+2. Provide paths to the spec, the source issue or ticket (if any), and relevant code without author conclusions or rationalizations.
+3. Include active project and user rules (for example, from `AGENTS.md`, `CLAUDE.md`, or repository guidelines).
+4. Instruct the subagent to run the `Spec Self-Review Loop` checks from `writing-specs` and verify codebase and library claims directly against source. Require a severity, evidence (`file:line` or command output), and a concrete fix for each finding.
 
 ### 5. User Review Gate & Feedback Iteration
 Present the specification to the user:
