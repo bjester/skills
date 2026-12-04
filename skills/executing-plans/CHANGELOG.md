@@ -6,7 +6,7 @@ Tracks upstream sources, imported commit revisions, and curated repository modif
 
 ### 1. Curated Changes Applied
 - **`SKILL.md` (`1.2` -> `1.3`)**:
-  - Added `## 0. Load Companion Skills & Pre-Flight Audit` before Section 1 to load `engineering-software`, `reviewing-code`, and matching repository convention skills (such as `learning-equality`), confirm the approved plan and announce at start, and run the Pre-Flight Critical Plan Audit before Task 1, while aligning `## Prerequisites & Core Philosophy` wording to point to Step 0.
+  - Added `## 0. Load Companion Skills & Pre-Flight Audit` before Section 1 to load `engineering-software`, `reviewing-code`, and matching repository convention skills (such as `learning-equality`), confirm the approved plan and announce at start, and run the Pre-Flight Critical Plan Audit before Task 1, while reducing `## Prerequisites & Core Philosophy` bullets to rationale plus Step 0 pointers.
   - Updated **Path 1: Subagent-Driven Execution** (`1. Per-Task Dispatch`) so implementer and reviewer subagent briefs explicitly name the required skills to load before starting (`"Do not apply a skill from memory."`).
   - Added a Step 0 companion-skill check to `## 4. Verification & Review Gate`.
 

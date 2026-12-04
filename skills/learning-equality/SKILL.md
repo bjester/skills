@@ -6,9 +6,9 @@ description: |
   ricecooker, kolibri-data-portal, le-utils, and nutritionfacts). Covers
   Django ValuesViewset, KolibriAuth declarative permissions, multi-DB sync,
   le-utils constants, KDS component reuse, Vue Composition API, WCAG 2.2 AA
-  accessibility, RTLCSS, and workspace packaging rules. Activate when writing
-  specs or plans, or when designing, developing, testing, or reviewing code in
-  Learning Equality repositories.
+  accessibility, RTLCSS, and workspace packaging rules. Activate in Learning
+  Equality repositories when writing specs or plans, or when designing,
+  developing, testing, or reviewing code.
 license: MIT - https://github.com/bjester/skills/blob/main/LICENSE
 user-invocable: true
 compatibility: Learning Equality repositories (github.com/learningequality/*)

@@ -185,7 +185,7 @@ Before publishing or committing a skill, verify compliance against the repositor
 
 3. **Action Placement Check**:
    - Scan philosophy, introduction, and prerequisite sections for action verbs, imperatives, and obligation markers (`"load"`, `"invoke"`, `"run"`, `"consult"`, `"adhere to"`, `"check"`, `"always"`, `"must"`).
-   - Verify that each required action also appears in a numbered execution step or explicit gate.
+   - Move each required action into a numbered execution step or explicit gate, and reduce any prerequisite prose copy to rationale plus a pointer so one authoritative step owns the instruction.
 
 4. **Build & Validation Gate**:
    - Verify the package using the repository build validator (`make validate` or `shinyskills validate-staged`).

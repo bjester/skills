@@ -21,12 +21,11 @@ Purpose: Guide an LLM agent to decompose an approved specification or requiremen
 
 ## Prerequisites & Core Philosophy
 
-- **Approved Spec Required (Step 0)**: You MUST have a validated specification or approved requirements document (e.g. created via `writing-specs` or provided by the user). If requirements are ambiguous or incomplete, do not write a plan—direct the user to `writing-specs` first.
+- **Approved Spec Required (Step 0)**: Planning from ambiguous requirements produces broken task breakdowns. Step 0 confirms an approved spec or clear requirements (routing gaps to `writing-specs`) and announces planning before Section 1.
 - **Reference Software Engineering Invariants**: Load (Step 0) and apply the `engineering-software` skill for architectural boundaries (Clean/Hexagonal), deep module interface design, defensive contracts, and testing disciplines.
 - **Code Conciseness Invariant (Avoid Verbatim Code Dumps)**: Do NOT write complete production code implementations verbatim in the plan document. Describe the change precisely in prose, specifying exact `file:line` locations, function signatures, data shapes, and test assertions. Include short code blocks ONLY for genuinely novel, tricky, or non-obvious algorithms and assertions.
 - **Defer Code Comments to Implementation**: Never instruct task steps to write routine code comments or docstrings, and never draft comment wording in the plan. Task-level comment instructions act as local checklist requirements that override global and project comment rules (`CLAUDE.md`, `AGENTS.md`) and produce bloated code narration. Include a short summary of active comment rules once in `Global Constraints & Boundaries` if helpful, record non-local invariants as task context only, and leave commenting decisions to implementation time.
-- **Save Location**: Save plans to `.plans/YYYY-MM-DD-<feature-name>.md` (or a user-specified directory) per Section 3 Step 3.
-- **Announce at Start (Step 0)**: "I'm using the writing-plans skill to create the implementation plan."
+- **Save Location (Section 3 Step 3)**: Plans live in `.plans/YYYY-MM-DD-<feature-name>.md` (or a user-specified directory), with a `.gitignore` check before writing.
 
 ---
 

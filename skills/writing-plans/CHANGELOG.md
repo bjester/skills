@@ -6,7 +6,7 @@ Tracks upstream sources, imported commit revisions, and curated repository modif
 
 ### 1. Curated Changes Applied
 - **`SKILL.md` (`1.2` -> `1.3`)**:
-  - Added `## 0. Load Companion Skills & Pre-Flight Checks` to require loading `engineering-software` and matching repository convention skills (such as `learning-equality`), verifying spec readiness, and announcing at start before Section 1, and aligned `## Prerequisites & Core Philosophy` wording to point to Step 0.
+  - Added `## 0. Load Companion Skills & Pre-Flight Checks` to require loading `engineering-software` and matching repository convention skills (such as `learning-equality`), verifying spec readiness, and announcing at start before Section 1, while reducing `## Prerequisites & Core Philosophy` bullets to rationale plus pointers.
   - Added a `.gitignore` check to Section 3 Step 3 before writing the plan file.
   - Added item `1. Companion Skill Gate` to `## 6. Self-Review Checklist` (renumbering existing items `1` through `6` to `2` through `7`).
 

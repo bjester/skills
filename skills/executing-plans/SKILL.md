@@ -24,12 +24,10 @@ Purpose: Guide the execution of an approved implementation plan task-by-task, su
 
 ## Prerequisites & Core Philosophy
 
-- **Approved Plan Required (Step 0)**: You MUST have an approved implementation plan (typically created via `writing-plans`). If requirements or the plan are ambiguous, resolve them before touching code.
-- **Pre-Flight Critical Plan Audit (Step 0)**: Before starting Task 1, audit the plan's referenced file paths, symbols, interfaces, and environmental assumptions against the live codebase to catch drift, stale assumptions, or contradictions upfront.
+- **Approved Plan & Pre-Flight Audit (Step 0)**: Plans go stale against the live codebase and ambiguity causes rework. Step 0 confirms the approved plan, announces execution, and audits referenced paths, symbols, interfaces, and assumptions before Task 1.
 - **Reference Software Engineering & Review Invariants**: Load (Step 0) and apply:
   - The `engineering-software` skill for architectural boundaries, defensive error semantics, resilience patterns, refactoring recipes, and testing invariants (F.I.R.S.T.).
   - The `reviewing-code` skill for multi-scale code review checklists and the subagent review prompt template.
-- **Announce at Start (Step 0)**: "I'm using the executing-plans skill to implement this plan."
 
 ---
 
