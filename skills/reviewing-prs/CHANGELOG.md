@@ -2,6 +2,15 @@
 
 Tracks upstream sources, imported commit revisions, and curated repository modifications.
 
+## [2026-12-03] - Step 0 Companion Skill Loading & Pre-Submit Check
+
+### 1. Curated Changes Applied
+- **`SKILL.md` (`2.0` -> `2.1`)**:
+  - Added `### Step 0: Load Companion Skills` (requiring `reviewing-code`, `engineering-software`, `writing-technical-docs`, and matching repository convention skills such as `learning-equality` before analyzing PR diffs), updated the `PR Review Workflow` diagram, and aligned `Prerequisites & Shared Guidelines` wording to point to Step 0.
+  - Updated Step 4 (`Prose & Tone Discipline`) to reference the register loaded in Step 0 and added Step 0 companion-skill confirmation (with load-and-recheck recovery) to the pre-Step-5 check note.
+
+---
+
 ## [2026-11-12] - Forge-Neutral Rename, Level 3 Forge Adapters & Gitea (`gt`) Support
 
 ### 1. Base State (A)

@@ -2,6 +2,15 @@
 
 Tracks upstream sources, imported commit revisions, and curated repository modifications.
 
+## [2026-12-03] - Step 0 Companion Skill & Reference Loading
+
+### 1. Curated Changes Applied
+- **`SKILL.md` (`2.0` -> `2.1`)**:
+  - Added Step `0. Load Companion Skills & References` to `## Workflow Overview` (diagram and numbered workflow list) requiring `writing-technical-docs`, `engineering-software`, `references/issue-guidelines.md`, `references/word-swaps.md`, and matching repository convention skills (such as `learning-equality`) before drafting, and aligned `## Prerequisites & Core Philosophy` wording to point to Step 0 and Step 1.
+  - Added `- [ ] **Companion Skill & Reference Gate**:` as the first item in `## Self-Review Checklist Before Submitting`.
+
+---
+
 ## [2026-11-12] - Forge-Neutral Rename & Dual-Forge (gh / gt) Support
 
 ### 1. Curated Changes Applied

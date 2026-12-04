@@ -12,7 +12,7 @@ allowed-tools:
   - task
 metadata:
   author: Blaine Jester
-  version: "1.2"
+  version: "1.3"
 ---
 
 # Writing Plans
@@ -21,12 +21,19 @@ Purpose: Guide an LLM agent to decompose an approved specification or requiremen
 
 ## Prerequisites & Core Philosophy
 
-- **Approved Spec Required**: You MUST have a validated specification or approved requirements document (e.g. created via `writing-specs` or provided by the user). If requirements are ambiguous or incomplete, do not write a plan—direct the user to `writing-specs` first.
-- **Reference Software Engineering Invariants**: Always adhere to the `engineering-software` skill for architectural boundaries (Clean/Hexagonal), deep module interface design, defensive contracts, and testing disciplines.
+- **Approved Spec Required (Step 0)**: You MUST have a validated specification or approved requirements document (e.g. created via `writing-specs` or provided by the user). If requirements are ambiguous or incomplete, do not write a plan—direct the user to `writing-specs` first.
+- **Reference Software Engineering Invariants**: Load (Step 0) and apply the `engineering-software` skill for architectural boundaries (Clean/Hexagonal), deep module interface design, defensive contracts, and testing disciplines.
 - **Code Conciseness Invariant (Avoid Verbatim Code Dumps)**: Do NOT write complete production code implementations verbatim in the plan document. Describe the change precisely in prose, specifying exact `file:line` locations, function signatures, data shapes, and test assertions. Include short code blocks ONLY for genuinely novel, tricky, or non-obvious algorithms and assertions.
 - **Defer Code Comments to Implementation**: Never instruct task steps to write routine code comments or docstrings, and never draft comment wording in the plan. Task-level comment instructions act as local checklist requirements that override global and project comment rules (`CLAUDE.md`, `AGENTS.md`) and produce bloated code narration. Include a short summary of active comment rules once in `Global Constraints & Boundaries` if helpful, record non-local invariants as task context only, and leave commenting decisions to implementation time.
-- **Save Location**: Save plans to `.plans/YYYY-MM-DD-<feature-name>.md` (or a user-specified directory).
-- **Announce at Start**: "I'm using the writing-plans skill to create the implementation plan."
+- **Save Location**: Save plans to `.plans/YYYY-MM-DD-<feature-name>.md` (or a user-specified directory) per Section 3 Step 3.
+- **Announce at Start (Step 0)**: "I'm using the writing-plans skill to create the implementation plan."
+
+---
+
+## 0. Load Companion Skills & Pre-Flight Checks
+1. Load `engineering-software` and any installed convention skill matching this repository (check `.git/config` and repository guidelines) before decomposing tasks. For example, when the remote matches `learningequality`, load `learning-equality`. Do not apply a skill from memory. If `engineering-software` is unavailable, tell the user and pause for confirmation before proceeding.
+2. Confirm an approved spec or clear requirements exist. If requirements are ambiguous or incomplete, stop and direct the user to `writing-specs` first.
+3. Announce at start: "I'm using the writing-plans skill to create the implementation plan."
 
 ---
 
@@ -73,7 +80,7 @@ Draft and present the plan to the user **incrementally**:
 
 1. **Present the Decomposition First**: Show the file structure map and the ordered list of task titles + one-line summaries. Get the breakdown confirmed before drafting task details.
 2. **Draft Task-by-Task**: Present tasks in chat, confirm alignment or adjustments, then move to the next.
-3. **Assemble the Plan Document**: Write the final markdown plan file only after task alignment is confirmed.
+3. **Assemble the Plan Document**: Write the final markdown plan file to `.plans/YYYY-MM-DD-<feature-name>.md` (or the user-specified directory) only after task alignment is confirmed. Before writing, check whether the chosen path matches `.gitignore`. If the path is gitignored, tell the user. Ask whether the plan stays local and untracked or moves to a tracked path.
 
 ---
 
@@ -206,12 +213,13 @@ Checkpoints represent logical boundaries where an implementer verifies tests, bu
 ## 6. Self-Review Checklist
 
 Before finalizing the plan, check:
-1. **Data Models First**: Are database schemas, migrations, entities, and value objects scheduled before dependent business rules?
-2. **Spec Coverage**: Does every requirement and success criterion in the spec map to a task?
-3. **No Verbatim Dumps**: Is the plan crisp and concise without printing hundreds of lines of obvious boilerplate code?
-4. **Exact Commands & Paths**: Are all verification commands copy-pasteable with exact flags and target test paths?
-5. **No Placeholders**: Are all error handlers, types, and assertions concretely defined?
-6. **No Per-Task Comment Directives**: Scan all task steps and code snippets for `"add a comment"`, `"comment explaining"`, `"docstring that says"`, or copied comment wording. Strip routine comment instructions (keeping non-local constraints as context only) and confirm any remaining header requirement is an explicit compliance or provenance deliverable stated as metadata facts only.
+1. **Companion Skill Gate**: Confirm Step 0 skills are loaded into the current session context. If any skill was skipped, load it now and re-check the plan.
+2. **Data Models First**: Are database schemas, migrations, entities, and value objects scheduled before dependent business rules?
+3. **Spec Coverage**: Does every requirement and success criterion in the spec map to a task?
+4. **No Verbatim Dumps**: Is the plan crisp and concise without printing hundreds of lines of obvious boilerplate code?
+5. **Exact Commands & Paths**: Are all verification commands copy-pasteable with exact flags and target test paths?
+6. **No Placeholders**: Are all error handlers, types, and assertions concretely defined?
+7. **No Per-Task Comment Directives**: Scan all task steps and code snippets for `"add a comment"`, `"comment explaining"`, `"docstring that says"`, or copied comment wording. Strip routine comment instructions (keeping non-local constraints as context only) and confirm any remaining header requirement is an explicit compliance or provenance deliverable stated as metadata facts only.
 
 ---
 

@@ -2,6 +2,16 @@
 
 Tracks upstream sources, imported commit revisions, and curated repository modifications.
 
+## [2026-12-03] - Step 0 Companion Skill Loading, Evidence Bar & Subagent Prompt Order
+
+### 1. Curated Changes Applied
+- **`SKILL.md` (`1.4` -> `1.5`)**:
+  - Added `### Step 0: Load Companion Skills` (requiring `engineering-software` and matching repository convention skills such as `learning-equality` before analyzing code), updated the `Local Review Workflow` diagram, and aligned `Prerequisites & Core Philosophy` and the `Comprehensive Review Checklist` lead-in to reference Step 0.
+  - Added `Question-Driven & Evidence Bar` to Step 2, aligned `Operational Directive 3` with Step 3 test execution (`Check Compilability Before Finalizing (Step 3)`), and added item `1. Companion Skill Gate` to Step 4 (renumbering items `1` through `5` to `2` through `6`).
+  - Reordered `## Subagent / Self-Review Prompt Template` so Instruction `1` loads `reviewing-code`, `engineering-software`, and any matching convention skill before inspecting diffs (`"Do not apply a skill from memory."`).
+
+---
+
 ## [2026-12-03] - Subagent Review Template Active Comment Rules Slot
 
 ### 1. Base State (A)

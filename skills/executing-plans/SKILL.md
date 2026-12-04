@@ -15,7 +15,7 @@ allowed-tools:
   - invoke_subagent
 metadata:
   author: Blaine Jester
-  version: "1.2"
+  version: "1.3"
 ---
 
 # Executing Plans
@@ -24,12 +24,19 @@ Purpose: Guide the execution of an approved implementation plan task-by-task, su
 
 ## Prerequisites & Core Philosophy
 
-- **Approved Plan Required**: You MUST have an approved implementation plan (typically created via `writing-plans`). If requirements or the plan are ambiguous, resolve them before touching code.
-- **Pre-Flight Critical Plan Audit**: Before starting Task 1, audit the plan's referenced file paths, symbols, interfaces, and environmental assumptions against the live codebase to catch drift, stale assumptions, or contradictions upfront.
-- **Reference Software Engineering & Review Invariants**: Always consult:
+- **Approved Plan Required (Step 0)**: You MUST have an approved implementation plan (typically created via `writing-plans`). If requirements or the plan are ambiguous, resolve them before touching code.
+- **Pre-Flight Critical Plan Audit (Step 0)**: Before starting Task 1, audit the plan's referenced file paths, symbols, interfaces, and environmental assumptions against the live codebase to catch drift, stale assumptions, or contradictions upfront.
+- **Reference Software Engineering & Review Invariants**: Load (Step 0) and apply:
   - The `engineering-software` skill for architectural boundaries, defensive error semantics, resilience patterns, refactoring recipes, and testing invariants (F.I.R.S.T.).
   - The `reviewing-code` skill for multi-scale code review checklists and the subagent review prompt template.
-- **Announce at Start**: "I'm using the executing-plans skill to implement this plan."
+- **Announce at Start (Step 0)**: "I'm using the executing-plans skill to implement this plan."
+
+---
+
+## 0. Load Companion Skills & Pre-Flight Audit
+1. Load `engineering-software`, `reviewing-code`, and any installed convention skill matching this repository (check `git remote -v` or `.git/config` and repository guidelines). For example, when the remote matches `learningequality`, load `learning-equality`. Do not apply a skill from memory. If `engineering-software` or `reviewing-code` is unavailable, tell the user which one and pause for confirmation before proceeding.
+2. Confirm an approved implementation plan exists (resolve ambiguities with the user before touching code). Announce `"I'm using the executing-plans skill to implement this plan."`
+3. Run the Pre-Flight Critical Plan Audit against the live repository before starting Task 1. Verify referenced file paths, symbols, interfaces, and environmental assumptions to catch drift or contradictions early.
 
 ---
 
@@ -103,6 +110,7 @@ When subagent capabilities (`invoke_subagent`) are available:
    - Provide the subagent with the exact task requirements, target files, interface contracts, and global constraints.
    - Do NOT paste entire session histories; pass isolated task briefs.
    - Include active project and user coding and comment rules (e.g., from `CLAUDE.md`, `AGENTS.md`, or repository guidelines) in every implementer and reviewer subagent brief so fresh-context subagents enforce the authoritative rules instead of inventing comment conventions.
+   - Instruct subagents to load required skills before starting (`"Do not apply a skill from memory."`): name `engineering-software` and any matching repository convention skill in implementer briefs, and name `reviewing-code`, `engineering-software`, and any matching repository convention skill in reviewer briefs.
 2. **Implementer Execution**:
    - Subagent applies Contextual TDD, modifies files, and runs verification commands.
    - Subagent reports status (`DONE`, `DONE_WITH_CONCERNS`, or `BLOCKED`) with test output evidence.
@@ -166,6 +174,7 @@ Adhere to these core execution invariants during code generation:
 After each task (and at the completion of all tasks), execute the verification suite:
 
 ```markdown
+- [ ] Required Step 0 companion skills loaded into this session (and into any dispatched subagents)
 - [ ] Task acceptance criteria met
 - [ ] Focused unit / integration tests pass
 - [ ] Repository test suite passes

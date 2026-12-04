@@ -14,7 +14,7 @@ allowed-tools:
   - task
 metadata:
   author: Blaine Jester
-  version: "2.0"
+  version: "2.1"
 ---
 
 # Reviewing Pull Requests
@@ -23,9 +23,9 @@ Purpose: Conduct principle-grounded Pull Request reviews across GitHub (`gh`) an
 
 ## Prerequisites & Shared Guidelines
 
-- **Consult Review Guidelines**: Always refer to the `reviewing-code` skill for the 4 scales of code review, principle checklists, finding taxonomies, Delta reviews, Dependabot workflows, and the standard review template.
-- **Reference Software Engineering Invariants**: Consult the `engineering-software` skill for foundational architectural rules, modular depth, defensive error handling, and testing disciplines.
-- **Organization-Specific Guidelines**: Check `git remote -v` to see if the repository belongs to a recognized organization. If the remote points to **Learning Equality** (`github.com[:/]learningequality/`), also consult the `learning-equality` skill for Django values-viewsets, KDS component reuse, declarative permissions, WCAG accessibility, and RTLCSS rules.
+- **Consult Review Guidelines**: Load (Step 0) and apply the `reviewing-code` skill for the 4 scales of code review, principle checklists, finding taxonomies, Delta reviews, Dependabot workflows, and the standard review template.
+- **Reference Software Engineering Invariants**: Load (Step 0) and apply the `engineering-software` skill for foundational architectural rules, modular depth, defensive error handling, and testing disciplines.
+- **Organization-Specific Guidelines**: Check `git remote -v` to see if the repository belongs to a recognized organization. If the remote points to **Learning Equality** (`github.com[:/]learningequality/`), load (Step 0) and apply the `learning-equality` skill for Django values-viewsets, KDS component reuse, declarative permissions, WCAG accessibility, and RTLCSS rules.
 - **Forge Selection Gate**: Read [references/forge-cli.md](references/forge-cli.md) first to resolve the target repository (`upstream` vs. `origin`, explicit URL, or `-R OWNER/REPO`), select `gh` (GitHub) or `gt` with `--no-input` (Gitea), and verify CLI authentication.
 
 ---
@@ -33,13 +33,22 @@ Purpose: Conduct principle-grounded Pull Request reviews across GitHub (`gh`) an
 ## PR Review Workflow
 
 ```
-1. FORGE & CONTEXT ──► 2. ANALYZE PR DIFF ──► 3. LOCAL VERIFICATION ──► 4. PARTITION FINDINGS ──► 5. SUBMIT REVIEW
-         │                      │                       │                        │                        │
-         ▼                      ▼                       ▼                        ▼                        ▼
-   Select `gh` or `gt`    Fetch PR diff & files   Checkout PR safely       Split into summary       Stage pending (Mode A)
-   Inspect identity,      Apply 4-scale review &  Run tests, linters,      body & diff-verified     or publish (Mode B)
-   issues, threads & CI   verify diff hunk lines  and browser QA checks    inline comments          via active adapter
+0. LOAD SKILLS ──► 1. FORGE & CONTEXT ──► 2. ANALYZE PR DIFF ──► 3. LOCAL VERIFICATION ──► 4. PARTITION FINDINGS ──► 5. SUBMIT REVIEW
+       │                    │                      │                       │                        │                        │
+       ▼                    ▼                      ▼                       ▼                        ▼                        ▼
+  Load review,        Select `gh` or `gt`    Fetch PR diff & files   Checkout PR safely       Split into summary       Stage pending (Mode A)
+  prose & repo        Inspect identity,      Apply 4-scale review &  Run tests, linters,      body & diff-verified     or publish (Mode B)
+  skills              issues, threads & CI   verify diff hunk lines  and browser QA checks    inline comments          via active adapter
 ```
+
+### Step 0: Load Companion Skills
+Load each skill before analyzing the PR diff or drafting comments. Do not apply a skill from memory.
+1. `reviewing-code`
+2. `engineering-software`
+3. `writing-technical-docs` (`Chat Explanations, Code Reviews & PR Discussions` register)
+4. Any installed convention skill matching this repository (check `git remote -v` or `.git/config` and repository guidelines). For example, when the remote matches `learningequality`, load `learning-equality`.
+
+If a required skill (1, 2, or 3) is unavailable, tell the user which one and pause for confirmation before proceeding.
 
 ### Step 1: Verify Forge, Identity, PR Context, Scope & Linked Issues
 
@@ -121,7 +130,7 @@ Partition output into two destinations:
    - **Never post `✅ Positive Highlight` comments as inline diff threads** (they leave unresolved threads on the PR and dilute actionable signal).
    - Start each comment body with one of the five distinct inline badges: `🚨 **Blocker (Must-Fix)**:`, `⚠️ **Architecture & Design (Should-Fix)**:`, `💡 **Tactical Suggestion (Optional)**:`, `❓ **Question**:`, or `🧹 **Nit**:`.
    - State the violated invariant, risk, or question concisely.
-   - **Prose & Tone Discipline (`writing-technical-docs`)**: Apply the `Chat Explanations, Code Reviews & PR Discussions` register from `writing-technical-docs` to all inline comments and summary prose (state the concrete fault or answer in the opening sentence, with zero em-dashes, zero negative parallelisms, and zero sycophantic filler).
+   - **Prose & Tone Discipline (`writing-technical-docs`)**: Apply the `Chat Explanations, Code Reviews & PR Discussions` register from `writing-technical-docs` (loaded in Step 0) to all inline comments and summary prose (state the concrete fault or answer in the opening sentence, with zero em-dashes, zero negative parallelisms, and zero sycophantic filler).
    - Provide a caller- and contract-verified remediation snippet (applying `Rename-Over-Comment` and engine/spec checks from `reviewing-code`).
 2. **Review Summary Body**:
    - **Lead Directly with Summary Content (No Heading)**: Omit leading `# Code Review`, `## Principle-Grounded Findings`, `# Summary`, `## Summary`, `### Summary`, or `### Executive Summary` headings when formatting for GitHub or Gitea review submission. Jump straight into the summary assessment.
@@ -149,7 +158,7 @@ Determine the review verdict using the **Strict Approval Gate**:
 - **`APPROVE`**: Zero blockers, zero `⚠️ Should-Fix` defects, zero unguarded crashes (`TypeError`, `OperationalError`) or contract gaps (never downgrade crashes or contract breaches to optional suggestions under `APPROVE`), all required verification suites executed cleanly, and no governance/workflow policy files require human sign-off.
 
 > [!NOTE]
-> Before executing Step 5, run a final check confirming `active_login != pr_author_login` (case-insensitive), zero leaked local-report headers, and zero `*(None)*` placeholders.
+> Before executing Step 5, run a final check confirming all Step 0 companion skills loaded (if any was skipped, load it now and re-check the draft before submitting), `active_login != pr_author_login` (case-insensitive), zero leaked local-report headers, and zero `*(None)*` placeholders.
 
 ### Step 5: Draft and Submit Review via Active Forge Adapter
 
