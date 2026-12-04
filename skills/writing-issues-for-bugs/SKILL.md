@@ -18,7 +18,7 @@ allowed-tools:
   - task
 metadata:
   author: Blaine Jester
-  version: "2.0"
+  version: "2.1"
 ---
 
 # Writing Issues: Bugs
@@ -28,6 +28,10 @@ Purpose: Draft and submit actionable, reproducible, and well-structured bug repo
 ## Workflow Overview
 
 ```
+┌─────────────────────────────────────────────────────────────────────────┐
+│ 0. LOAD SKILLS & REFS: Load skills, issue-guidelines & word-swaps       │
+└────────────────────────────────────┬────────────────────────────────────┘
+                                     ▼
 ┌─────────────────────────────────────────────────────────────────────────┐
 │ 1. SELECT FORGE & SEARCH DUPLICATES: Resolve gh or gt and search issues │
 └────────────────────────────────────┬────────────────────────────────────┘
@@ -45,6 +49,7 @@ Purpose: Draft and submit actionable, reproducible, and well-structured bug repo
 └─────────────────────────────────────────────────────────────────────────┘
 ```
 
+0. **Load Companion Skills & References**: Load `writing-technical-docs` (Plain mode), `engineering-software`, [references/issue-guidelines.md](references/issue-guidelines.md), [references/word-swaps.md](references/word-swaps.md), and any matching convention skill before drafting. Check `git remote -v` or `.git/config` and repository guidelines (for example, when the remote matches `learningequality`, load `learning-equality`). Do not apply a skill from memory. If `writing-technical-docs` or `engineering-software` is unavailable, tell the user which one and pause for confirmation before proceeding.
 1. **Select Forge & Search Duplicates**: Run the Forge Selection Gate in [references/forge-cli.md](references/forge-cli.md) to choose `gh` or `gt` (`--no-input`), then search open and closed issues (`gh issue list --search "<keywords>" --state all --limit 20` or `gt issue list -S "<keywords>" --state all -L 20 --no-input --json number,title,state,url`) before drafting.
 2. **Draft Bug Contract**: Populate the Bug Issue Template below with observed vs. expected behavior, deterministic reproduction steps, `(unconfirmed)` markers for unverified report details, sanitized logs, and regression test requirements.
 3. **De-Slop Scan**: Verify every section against `writing-technical-docs` (Plain mode), [references/word-swaps.md](references/word-swaps.md), and the Self-Review Checklist below before submission.
@@ -57,11 +62,11 @@ Purpose: Draft and submit actionable, reproducible, and well-structured bug repo
 
 ## Prerequisites & Core Philosophy
 
-- **Select Forge & Verify Target**: Follow [references/forge-cli.md](references/forge-cli.md) to resolve the target repository and select `gh` (GitHub) or `gt` (Gitea) before invoking any CLI command.
+- **Select Forge & Verify Target (Step 1)**: Follow [references/forge-cli.md](references/forge-cli.md) to resolve the target repository and select `gh` (GitHub) or `gt` (Gitea) before invoking any CLI command.
 - **Specify What & Why, Not How**: Clearly describe the broken behavior, reproduction path, and expected outcome. Leave internal bug-fixing mechanics to the developer.
-- **Reference Shared Issue Guidelines**: Consult [references/issue-guidelines.md](references/issue-guidelines.md) for writing principles, DOs/DON'Ts, duplicate search, safe `--body-file` submission, and the DEEP AI disclosure framework.
-- **Apply Plain Technical Prose**: Load the `writing-technical-docs` skill (Plain mode) and consult [references/word-swaps.md](references/word-swaps.md) to write clear, active sentences with zero em-dashes, negative parallelisms, or AI filler.
-- **Incorporate Foundational Software Principles**: Consult the `engineering-software` skill for characterization testing, legacy seams (`Sprout`/`Wrap`/`Override`), invariant preservation, and failure isolation.
+- **Reference Shared Issue Guidelines**: Load (Step 0) and apply [references/issue-guidelines.md](references/issue-guidelines.md) for writing principles, DOs/DON'Ts, duplicate search, safe `--body-file` submission, and the DEEP AI disclosure framework.
+- **Apply Plain Technical Prose**: Load (Step 0) and apply the `writing-technical-docs` skill (Plain mode) and [references/word-swaps.md](references/word-swaps.md) to write clear, active sentences with zero em-dashes, negative parallelisms, or AI filler.
+- **Incorporate Foundational Software Principles**: Load (Step 0) and apply the `engineering-software` skill for characterization testing, legacy seams (`Sprout`/`Wrap`/`Override`), invariant preservation, and failure isolation.
 
 ---
 
@@ -139,6 +144,7 @@ State the **broken or missing behavior/invariant**, not the code flaw:
 
 ## Self-Review Checklist Before Submitting
 
+- [ ] **Companion Skill & Reference Gate**: Confirm Step 0 skills and shared references are loaded into the current session context (if any was skipped, load it now and re-check the draft).
 - [ ] **Symptom-Oriented Title**: Does the title describe the broken behavior or failed contract?
 - [ ] **Deterministic Reproduction Steps**: Can another engineer replicate the issue from the steps provided?
 - [ ] **Sanitized Logs & Error Outputs**: Are relevant stack traces included and sensitive tokens/secrets scrubbed?

@@ -18,7 +18,7 @@ allowed-tools:
   - task
 metadata:
   author: Blaine Jester
-  version: "2.0"
+  version: "2.1"
 ---
 
 # Writing Issues: Features
@@ -28,6 +28,10 @@ Purpose: Draft and submit actionable, well-structured feature, enhancement, and 
 ## Workflow Overview
 
 ```
+┌─────────────────────────────────────────────────────────────────────────┐
+│ 0. LOAD SKILLS & REFS: Load skills, issue-guidelines & word-swaps       │
+└────────────────────────────────────┬────────────────────────────────────┘
+                                     ▼
 ┌─────────────────────────────────────────────────────────────────────────┐
 │ 1. SELECT FORGE & SLICE SCOPE: Resolve gh or gt, search & slice stories │
 └────────────────────────────────────┬────────────────────────────────────┘
@@ -45,6 +49,7 @@ Purpose: Draft and submit actionable, well-structured feature, enhancement, and 
 └─────────────────────────────────────────────────────────────────────────┘
 ```
 
+0. **Load Companion Skills & References**: Load `writing-technical-docs` (Plain mode), `engineering-software`, [references/issue-guidelines.md](references/issue-guidelines.md), [references/word-swaps.md](references/word-swaps.md), and any matching convention skill before drafting. Check `git remote -v` or `.git/config` and repository guidelines (for example, when the remote matches `learningequality`, load `learning-equality`). Do not apply a skill from memory. If `writing-technical-docs` or `engineering-software` is unavailable, tell the user which one and pause for confirmation before proceeding.
 1. **Select Forge & Slice Scope**: Run the Forge Selection Gate in [references/forge-cli.md](references/forge-cli.md) to choose `gh` or `gt` (`--no-input`), search open and closed issues for duplicates (`gh issue list --search "<keywords>" --state all --limit 20` or `gt issue list -S "<keywords>" --state all -L 20 --no-input --json number,title,state,url`), and slice multi-ticket epics vertically.
 2. **Draft Feature Contract**: Populate the Feature Issue Template below with observable outcomes, public contracts, explicit non-goals, measurable acceptance criteria, and architectural pointers.
 3. **De-Slop Scan**: Verify every section against `writing-technical-docs` (Plain mode), [references/word-swaps.md](references/word-swaps.md), and the Self-Review Checklist below before submission.
@@ -57,11 +62,11 @@ Purpose: Draft and submit actionable, well-structured feature, enhancement, and 
 
 ## Prerequisites & Core Philosophy
 
-- **Select Forge & Verify Target**: Follow [references/forge-cli.md](references/forge-cli.md) to resolve the target repository and select `gh` (GitHub) or `gt` (Gitea) before invoking any CLI command.
+- **Select Forge & Verify Target (Step 1)**: Follow [references/forge-cli.md](references/forge-cli.md) to resolve the target repository and select `gh` (GitHub) or `gt` (Gitea) before invoking any CLI command.
 - **Specify What & Why, Not How**: Describe the desired behavior, user outcomes, and technical boundaries. Leave the concrete implementation choices to the developer.
-- **Reference Shared Issue Guidelines**: Consult [references/issue-guidelines.md](references/issue-guidelines.md) for writing principles, DOs/DON'Ts, duplicate search, safe `--body-file` submission, and the DEEP AI disclosure framework.
-- **Apply Plain Technical Prose**: Load the `writing-technical-docs` skill (Plain mode) and consult [references/word-swaps.md](references/word-swaps.md) to write clear, active sentences with zero em-dashes, negative parallelisms, or AI filler.
-- **Incorporate Foundational Software Principles**: Consult the `engineering-software` skill for architectural boundaries (DDD bounded contexts, deep modules, schema evolution, and resilience).
+- **Reference Shared Issue Guidelines**: Load (Step 0) and apply [references/issue-guidelines.md](references/issue-guidelines.md) for writing principles, DOs/DON'Ts, duplicate search, safe `--body-file` submission, and the DEEP AI disclosure framework.
+- **Apply Plain Technical Prose**: Load (Step 0) and apply the `writing-technical-docs` skill (Plain mode) and [references/word-swaps.md](references/word-swaps.md) to write clear, active sentences with zero em-dashes, negative parallelisms, or AI filler.
+- **Incorporate Foundational Software Principles**: Load (Step 0) and apply the `engineering-software` skill for architectural boundaries (DDD bounded contexts, deep modules, schema evolution, and resilience).
 
 ---
 
@@ -159,6 +164,7 @@ When breaking down a broad spec or epic into discrete GitHub or Gitea issues:
 
 ## Self-Review Checklist Before Submitting
 
+- [ ] **Companion Skill & Reference Gate**: Confirm Step 0 skills and shared references are loaded into the current session context (if any was skipped, load it now and re-check the draft).
 - [ ] **Outcome-Oriented Title**: Does the title describe the capability rather than the code fix?
 - [ ] **No Implementation Prescriptions**: Are deliverables phrased as behaviors and public contracts without copy-pasting internal algorithms or classes?
 - [ ] **Measurable Acceptance Criteria**: Can QA or an engineer write tests directly from the criteria?

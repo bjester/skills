@@ -15,7 +15,7 @@ allowed-tools:
   - find_by_name
 metadata:
   author: Blaine Jester
-  version: "1.2"
+  version: "1.3"
 ---
 
 # Engineering Software: Design, Execution, and the Evolution of Software
@@ -150,7 +150,7 @@ A single meta-problem unites software engineering: **managing cognitive load in 
   - *Observability Invariant*: Fallbacks and default states must never be silent. Emit structured telemetry when fallbacks activate.
   - *Fail Fast Over Defensive Bloat*: Program defects and invariant breaches must crash early or bubble to top-level boundaries. A halted program causes less damage than corrupted data persisted silently.
 - **Barricades vs. Internal Invariants**:
-  - *Barricades*: Sanitize, parse, and validate untrusted data at public boundaries (HTTP, RPC, CLI, disk).
+  - *Barricades*: Sanitize, parse, and validate untrusted data at public boundaries (HTTP, RPC, CLI, disk). When a domain value (such as a phone number, email, or external ID) enters through multiple boundaries (forms, webhooks, imports, APIs), route every entry point through one canonical parser or Value Object. Do not duplicate normalization or validation rules across boundaries.
   - *Internal Invariants*: Enforce domain preconditions internally with assertions; do not swallow illegal state.
 - **Error Handling Discipline**:
   - Use exceptions/results over integer error codes.

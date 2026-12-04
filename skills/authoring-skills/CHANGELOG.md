@@ -2,6 +2,15 @@
 
 Tracks upstream sources, imported commit revisions, and curated repository modifications.
 
+## [2026-12-03] - Require Operational Actions in Numbered Steps or Gates
+
+### 1. Curated Changes Applied
+- **`SKILL.md` (`1.0` -> `1.1`)**:
+  - Added item `5. Actions Live in Steps` to Phase 3 so required actions appear in numbered execution steps or explicit gates rather than only in philosophy prose.
+  - Added item `3. Action Placement Check` to Phase 5 (renumbering `Build & Validation Gate` to item `4`) to catch action verbs, imperatives, and obligation markers left only in prerequisite prose and reduce any prerequisite copy to rationale plus a pointer.
+
+---
+
 ## [2026-10-24] - Synthesis & Curation from agentic-awesome-skills (v20.0.0)
 
 - **Upstream Repository**: `https://github.com/sickn33/agentic-awesome-skills`

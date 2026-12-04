@@ -14,7 +14,7 @@ allowed-tools:
   - task
 metadata:
   author: Blaine Jester
-  version: "1.4"
+  version: "1.5"
 ---
 
 # Reviewing Code (Local Review)
@@ -29,25 +29,28 @@ Purpose: Perform rigorous, local code reviews across uncommitted changes, branch
   3. *Question-Driven Analysis & Evidence Bar*: Ground all findings in concrete codebase evidence (reading surrounding callers, models, and tests—not just the diff hunk). If a behavior cannot be conclusively confirmed, phrase it as a question or suggestion rather than an assertive blocker.
   4. *Actionable & Constructive*: Every finding must explain *why* (citing the engineering invariant or failure mode) and offer a specific remediation or refactoring recipe.
   5. *Be Strategic, Not Dogmatic*: Understand the difference between critical invariant violations and subjective stylistic preferences.
-- **Reference Software Engineering Invariants**: Consult the `engineering-software` skill for foundational architectural rules (Clean/Hexagonal), modular depth, defensive programming, refactoring recipes, resilience patterns, and testing invariants.
+- **Reference Software Engineering Invariants**: Load (Step 0) and apply the `engineering-software` skill for foundational architectural rules (Clean/Hexagonal), modular depth, defensive programming, refactoring recipes, resilience patterns, and testing invariants.
 - **Organization-Specific Guidelines**: Check if the repository belongs to a recognized organization:
   ```bash
   git remote -v
   ```
-  - If the remote points to **Learning Equality** (`github.com[:/]learningequality/`), also consult the `learning-equality` skill for Django values-viewsets, KDS component reuse, declarative permissions, WCAG accessibility, and RTLCSS rules.
+  - If the remote points to **Learning Equality** (`github.com[:/]learningequality/`), load (Step 0) and apply the `learning-equality` skill for Django values-viewsets, KDS component reuse, declarative permissions, WCAG accessibility, and RTLCSS rules.
 
 ---
 
 ## Local Review Workflow
 
 ```
-1. SCOPE TARGETS ──► 2. EXECUTE 4-SCALE REVIEW ──► 3. VERIFY WITH TOOLS ──► 4. DELIVER REPORT & REMEDIATION
-        │                         │                          │                          │
-        ▼                         ▼                          ▼                          ▼
-   Working tree,             Check against              Run tests, linter,         Present findings,
-   staged diff, branch,      the 4-scale review         and build suite for        offer interactive
-   or target files           checklists                 empirical evidence         remediations
+0. LOAD SKILLS ──► 1. SCOPE TARGETS ──► 2. EXECUTE 4-SCALE REVIEW ──► 3. VERIFY WITH TOOLS ──► 4. DELIVER REPORT & REMEDIATION
+       │                   │                         │                          │                       │
+       ▼                   ▼                         ▼                          ▼                       ▼
+  Required & repo     Working tree,             Check against              Run tests, linter,      Present findings,
+  skills loaded       staged diff, branch,      the 4-scale review         and build suite for     offer interactive
+  (no memory)         or target files           checklists                 empirical evidence      remediations
 ```
+
+### Step 0: Load Companion Skills
+Load `engineering-software` and any installed convention skill matching this repository (check `git remote -v` or `.git/config` and repository guidelines) before analyzing code. For example, when the remote matches `learningequality`, load `learning-equality`. Do not apply a skill from memory. If `engineering-software` is unavailable, tell the user and pause for confirmation before proceeding.
 
 ### Step 1: Determine the Review Scope
 
@@ -81,6 +84,7 @@ Identify the target of the review:
 ### Step 2: Conduct Multi-Scale Analysis
 
 Evaluate the changes against the checklists in this skill:
+- **Question-Driven & Evidence Bar**: Read surrounding callers, models, and tests beyond the diff hunk before asserting a defect. Phrase unconfirmed behavior as a question or optional suggestion.
 1. **Macro-Scale & Resilience**: Timeouts, circuit breakers, bounded retries, resource cleanup (RAII/defer), concurrency safety, no silent error suppression.
 2. **Strategic Architecture**: Inward dependency flow, bounded contexts, ubiquitous language, ACLs for external dependencies.
 3. **Modularity & Depth Design**: Deep modules vs. shallow wrappers, information hiding, orthogonality, SRP.
@@ -97,15 +101,16 @@ Run the repository's verification tools to gather hard evidence before finalizin
 
 ### Step 4: Format and Present Findings
 
-1. Structure the review report using the standard template in this skill.
-2. Categorize all findings by severity:
+1. **Companion Skill Gate**: Confirm Step 0 skills are loaded into the current session context (if any was skipped, load it now and re-check findings).
+2. Structure the review report using the standard template in this skill.
+3. Categorize all findings by severity:
    - `🚨 Blocker (Must-Fix)`
    - `⚠️ Architecture & Design (Should-Fix)`
    - `💡 Tactical Suggestion (Optional)`
    - `✅ Positive Highlights`
-3. Clearly cite exact file paths and line ranges (`path/to/file#L10-L25`).
-4. Provide concrete, verified code diffs or refactoring recipes for all blockers and design issues (holding proposed remedies to the same verification bar as bug claims; see Operational Directives).
-5. Offer to assist the developer in interactively applying the recommended fixes.
+4. Clearly cite exact file paths and line ranges (`path/to/file#L10-L25`).
+5. Provide concrete, verified code diffs or refactoring recipes for all blockers and design issues (holding proposed remedies to the same verification bar as bug claims; see Operational Directives).
+6. Offer to assist the developer in interactively applying the recommended fixes.
 
 ---
 
@@ -140,7 +145,7 @@ Run the repository's verification tools to gather hard evidence before finalizin
 
 ## Comprehensive Review Checklist by Scale
 
-Consult the `engineering-software` skill for full definitions of foundational invariants:
+Apply the `engineering-software` skill loaded in Step 0 for full definitions of foundational invariants:
 
 ### Scale 1: Macro-Scale, Resilience & Concurrency
 - [ ] **Timeouts & Deadlines**: Does every remote, network, database, or RPC call have an explicit, bounded timeout? Are deadlines propagated downstream?
@@ -314,12 +319,12 @@ You are a Software Engineering Code Reviewer. Your task is to perform a rigorous
 ### Review Context:
 - Target files: [List of modified/created files]
 - Task Requirements / Acceptance Criteria: [Summary of expected behavior]
-- Review Standards: Follow the reviewing-code and engineering-software skills.
+- Review Standards: Load `reviewing-code`, `engineering-software`, and any matching convention skill per Instruction 1.
 - Active Comment Rules: [Project and user comment rules from CLAUDE.md, AGENTS.md, or repository guidelines. Judge comments against these, not against task requirements.]
 
 ### Instructions:
-1. Examine the modified files and their git diff.
-2. Check for organization-specific guidelines (e.g. `git remote -v` matching learningequality -> consult the `learning-equality` skill).
+1. Load `reviewing-code`, `engineering-software`, and any matching repository convention skill (check `git remote -v` or `.git/config`, such as `learning-equality` when the remote matches `learningequality`) before inspecting diffs. Do not apply a skill from memory.
+2. Examine the modified files and their git diff.
 3. Evaluate the code across the 4 Scales of Code Review:
    - Scale 1 (Macro): Remote timeouts, error swallowing, resource cleanup, concurrency safety.
    - Scale 2 (Architecture): Inward dependency flow, domain model purity, bounded contexts.
@@ -363,4 +368,4 @@ When reviewing high-risk diffs, core protocol changes, or contested architecture
    - *Trace All Callers*: Grep and inspect every caller of any modified helper to confirm preconditions and idempotency hold across all paths.
    - *Verify Issue Contracts, Engine Rules & Packaging Standards*: Confirm the proposed fix satisfies all linked issue acceptance criteria, database engine rules (for example, PostgreSQL/SQLite indexes, including expression and partial indexes, can only reference columns of a single table, never joined tables), and current packaging standards (such as PEP 639 `license = "MIT"` forbidding legacy `License ::` classifiers).
    - *Rename-Over-Comment*: Apply self-documenting code rules to your own suggestions. When a function, field, or variable name obscures `None`/fallback semantics or collides with a related model's field, propose renaming the identifier rather than adding explanatory prose comments or docstrings.
-3. **Check Compilability First**: Always run tests before reviewing to verify whether the baseline is working or already broken.
+3. **Check Compilability Before Finalizing (Step 3)**: Run the repository tests, linter, and build in Step 3 before finalizing findings to verify whether the baseline builds and passes.
